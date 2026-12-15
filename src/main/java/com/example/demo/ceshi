@@ -1,0 +1,41 @@
+// 导入后面要用的注解包，不导入代码就识别不了这些注解
+import org.springframework.web.bind.annotation.*;
+
+// @RestController：告诉Spring，当前这个类是用来写HTTP接口的，返回值直接输出文本/JSON
+@RestController
+
+// @RequestMapping("/user")：给这个类下面**所有接口统一加一个URL前缀**
+// 本类全部接口地址都会自动带上 /user
+@RequestMapping("/user")
+
+// 定义一个普通Java类，名字叫UserController
+public class UserController {
+
+    // @GetMapping("/{id}")
+    // GET请求；{id} 代表路径上的动态变量，访问示例：/user/1
+    @GetMapping("/{id}")
+    // 定义一个方法，返回字符串；@PathVariable：把url里{id}的值拿到，赋值给变量id
+    public String findUser(@PathVariable Integer id){
+        // 返回一段文字给前端浏览器
+        return "查询id=" + id + " 的用户";
+    }
+
+    // @PostMapping：POST请求，地址是 /user（继承类上面的前缀）
+    // POST不能直接浏览器地址栏访问，需要接口测试工具（ApiFox/Postman）
+    @PostMapping
+    public String addUser(){
+        return "新增一个用户成功";
+    }
+
+    // @PutMapping("/{id}")：PUT请求，地址 /user/2，用来做修改操作
+    @PutMapping("/{id}")
+    public String updateUser(@PathVariable Integer id){
+        return "修改id=" + id + " 的用户信息";
+    }
+
+    // @DeleteMapping("/{id}")：DELETE请求，地址 /user/3，用来删除数据
+    @DeleteMapping("/{id}")
+    public String deleteUser(@PathVariable Integer id){
+        return "删除id=" + id + " 的用户";
+    }
+}
