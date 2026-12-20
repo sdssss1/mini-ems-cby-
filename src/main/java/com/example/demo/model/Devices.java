@@ -5,6 +5,22 @@ public class Devices {
         return deviceId;
     }
 
+    public void setOnline(boolean online) {
+        this.online = online;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public void setStationId(String stationId) {
+        this.stationId = stationId;
+    }
+
+    public void setDeviceId(String deviceId) {
+        this.deviceId = deviceId;
+    }
+
     public String getStationId() {
         return stationId;
     }
